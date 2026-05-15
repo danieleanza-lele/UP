@@ -7,4 +7,5 @@ frontend/dist/
 frontend/*.log
 frontend/*.pid
 stitch-export/
+stitch-export.zip
 *.tmp

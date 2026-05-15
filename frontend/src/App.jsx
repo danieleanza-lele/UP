@@ -1,10 +1,10 @@
 import { useState } from "react";
-import logo from "./assets/logo2.png";
-import heroImage from "./assets/prompt1.png";
-import serviceImage from "./assets/prompt2.png";
-import processImage from "./assets/prompt3.png";
-import materialsImage from "./assets/prompt4.png";
-import testimonialImage from "./assets/prompt5.png";
+import logo from "./assets/logo2.webp";
+import heroImage from "./assets/prompt1.webp";
+import serviceImage from "./assets/prompt2.webp";
+import processImage from "./assets/prompt3.webp";
+import materialsImage from "./assets/prompt4.webp";
+import testimonialImage from "./assets/prompt5.webp";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8080";
 
@@ -48,7 +48,7 @@ const testimonials = [
 const industries = [
   "Automotive",
   "Medicale",
-  "Macchine per conservazione farmaci nucleari",
+  "Conservazione farmaci nucleari",
   "Macchine per misurazione",
   "Food & beverage",
   "Macchine industriali"
@@ -59,26 +59,57 @@ const materials = ["Acciaio inox", "Alluminio", "Materie plastiche", "Ottone", "
 const services = [
   {
     title: "Tornitura CNC",
-    text: "Pezzi su misura con tolleranze strette e finiture controllate."
+    text: "Pezzi su misura con tolleranze strette e finiture controllate per ogni esigenza tecnica."
   },
   {
     title: "Fresatura CNC",
-    text: "Dalle piccole serie ai prototipi complessi, con programmazione ottimizzata."
+    text: "Dalle piccole serie ai prototipi complessi, con programmazione ottimizzata CAM."
   },
   {
     title: "Assemblaggi tecnici",
-    text: "Gestione integrata per gruppi meccanici e lavorazioni combinate."
+    text: "Gestione integrata per gruppi meccanici complessi e lavorazioni combinate."
   }
 ];
 
-function SectionTitle({ kicker, title, text }) {
+const processSteps = [
+  {
+    number: "01",
+    title: "Analisi disegno",
+    text: "Verifica fattibilita, materiali e tempi di ciclo."
+  },
+  {
+    number: "02",
+    title: "Programmazione CNC",
+    text: "Ottimizzazione lavorazioni per ridurre costi e scarti."
+  },
+  {
+    number: "03",
+    title: "Produzione e controllo",
+    text: "Finiture, controlli dimensionali e reportistica."
+  },
+  {
+    number: "04",
+    title: "Consegna rapida",
+    text: "Imballo tecnico e spedizione tracciata."
+  }
+];
+
+function SectionTitle({ kicker, title, text, center = false }) {
   return (
-    <div className="section-title">
+    <div className={`section-title${center ? " center" : ""}`}>
       <span className="kicker">{kicker}</span>
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </div>
   );
+}
+
+function StatusMessage({ status }) {
+  if (!status.message) {
+    return null;
+  }
+
+  return <p className={`form-status ${status.state}`}>{status.message}</p>;
 }
 
 export default function App() {
@@ -89,6 +120,7 @@ export default function App() {
 
   const handleSubmit = async ({ endpoint, payload, setStatus, reset }) => {
     setStatus({ state: "loading", message: "Invio in corso..." });
+
     try {
       const response = await fetch(`${API_BASE}${endpoint}`, {
         method: "POST",
@@ -114,392 +146,469 @@ export default function App() {
   return (
     <div className="app">
       <span id="top" className="anchor" />
-      <header className="hero">
-        <nav className="nav">
-          <a className="logo-wrap" href="#top" aria-label="Torna all'inizio">
-            <img src={logo} alt="UP" />
-            <div>
-              <span className="logo-title">UP Meccanica F.lli Nicolosi</span>
-              <span className="logo-sub">Tornitura e fresatura di precisione</span>
+
+      <header className="topbar">
+        <nav className="topbar-inner">
+          <a className="brand" href="#top" aria-label="Torna all'inizio">
+            <img src={logo} alt="Logo UP Meccanica F.lli Nicolosi" />
+            <div className="brand-copy">
+              <span className="brand-title">UP Meccanica</span>
+              <span className="brand-tag">F.lli Nicolosi</span>
             </div>
           </a>
-          <div className="nav-links">
-            <a href="#top">Home</a>
+
+          <div className="menu">
+            <a href="#home">Home</a>
             <a href="#servizi">Servizi</a>
             <a href="#settori">Settori</a>
             <a href="#processo">Processo</a>
             <a href="#testimonianze">Testimonianze</a>
-            <a href="#contatti" className="button ghost">Contatti</a>
           </div>
-        </nav>
 
-        <div className="hero-content">
-          <div className="hero-text">
-            <span className="badge">Meccanica di precisione</span>
-            <h1>
-              Costruzione di pezzi meccanici su misura, tornitura e fresatura ad alta
-              precisione.
-            </h1>
-            <p>
-              Lavoriamo per aziende automotive, medicali e industriali con focus su qualita,
-              affidabilita e tempi certi. Dal prototipo alla piccola serie.
-            </p>
-            <div className="hero-actions">
-              <a href="#preventivo" className="button primary">
-                Richiedi un preventivo
-              </a>
-              <a href="#contatti" className="button secondary">
-                Parla con noi
-              </a>
-            </div>
-            <div className="hero-stats">
-              <div>
-                <strong>+20</strong>
-                <span>Anni di esperienza</span>
-              </div>
-              <div>
-                <strong>100%</strong>
-                <span>Lavorazioni su misura</span>
-              </div>
-              <div>
-                <strong>24/48h</strong>
-                <span>Risposta preventivi</span>
-              </div>
-            </div>
-          </div>
-          <div className="hero-card">
-            <div className="card-glow" />
-            <div className="hero-media">
-              <img src={heroImage} alt="Tornitura e fresatura CNC" />
-            </div>
-            <h3>Pronti per il tuo progetto</h3>
-            <p>
-              Mandaci il disegno tecnico e ricevi una valutazione rapida sui tempi e i
-              materiali piu adatti.
-            </p>
-            <ul>
-              <li>Consulenza tecnica dedicata</li>
-              <li>Materiali certificati</li>
-              <li>Controllo qualita interno</li>
-            </ul>
-            <a href="#preventivo" className="button primary full">
-              Avvia una richiesta
-            </a>
-          </div>
-        </div>
-        <div className="hero-gradient" />
+          <a className="button primary compact" href="#contatti">
+            Contatti
+          </a>
+        </nav>
       </header>
 
-      <section id="servizi" className="section">
-        <SectionTitle
-          kicker="Servizi"
-          title="Lavorazioni meccaniche su misura"
-          text="Dalla tornitura alla fresatura, con un ciclo produttivo snello e tracciabile."
-        />
-        <div className="section-media">
-          <img src={serviceImage} alt="Lavorazioni di precisione" />
-        </div>
-        <div className="grid three">
-          {services.map((service) => (
-            <div className="card" key={service.title}>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <span className="chip">Precisione certificata</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <main>
+        <section id="home" className="hero">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="pill">
+                <span className="pill-dot" />
+                <span>Meccanica di precisione</span>
+              </div>
 
-      <section id="settori" className="section alt">
-        <div className="split">
-          <div>
+              <h1>
+                Costruzione di pezzi meccanici su misura,{" "}
+                <span>tornitura e fresatura</span> ad alta precisione.
+              </h1>
+
+              <p>
+                Lavoriamo per aziende automotive, medicali e industriali con focus su
+                qualita, affidabilita e tempi certi. Dal prototipo alla piccola serie.
+              </p>
+
+              <div className="hero-actions">
+                <a href="#preventivo" className="button primary">
+                  Richiedi un preventivo
+                </a>
+                <a href="#contatti" className="button secondary">
+                  Parla con noi
+                </a>
+              </div>
+
+              <div className="stats">
+                <article className="stat-card">
+                  <strong>+20</strong>
+                  <span>Anni di esperienza</span>
+                </article>
+                <article className="stat-card">
+                  <strong>100%</strong>
+                  <span>Lavorazioni su misura</span>
+                </article>
+                <article className="stat-card">
+                  <strong>24/48h</strong>
+                  <span>Risposta preventivi</span>
+                </article>
+              </div>
+            </div>
+
+            <div className="hero-visual">
+              <div className="hero-image-shell">
+                <img src={heroImage} alt="Tornitura e fresatura CNC di precisione" />
+                <div className="image-overlay" />
+              </div>
+
+              <aside className="floating-panel">
+                <h3>Pronti per il tuo progetto</h3>
+                <p>Mandaci il disegno tecnico e ricevi una valutazione rapida.</p>
+                <ul className="feature-list">
+                  <li>Consulenza tecnica dedicata</li>
+                  <li>Materiali certificati</li>
+                  <li>Controllo qualita interno</li>
+                </ul>
+                <a href="#preventivo" className="button primary full">
+                  Avvia una richiesta
+                </a>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section id="servizi" className="section section-dark">
+          <div className="container">
             <SectionTitle
-              kicker="Settori"
-              title="Esperienza su industrie ad alta affidabilita"
-              text="Collaborazioni con aziende che richiedono standard elevati e continuita produttiva."
+              kicker="Servizi"
+              title="Lavorazioni meccaniche su misura"
+              text="Dalla tornitura alla fresatura, con un ciclo produttivo snello e tracciabile."
             />
-            <div className="tag-list">
-              {industries.map((industry) => (
-                <span className="tag" key={industry}>
-                  {industry}
-                </span>
+
+            <div className="section-banner">
+              <img src={serviceImage} alt="Dettaglio di un pezzo lavorato di precisione" />
+            </div>
+
+            <div className="cards-grid">
+              {services.map((service) => (
+                <article className="service-card" key={service.title}>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <span className="micro-tag">Precisione certificata</span>
+                </article>
               ))}
             </div>
           </div>
-          <div className="highlight">
-            <h3>Materiali lavorati</h3>
-            <img src={materialsImage} alt="Materiali lavorati" className="materials-img" />
-            <ul>
-              {materials.map((material) => (
-                <li key={material}>{material}</li>
-              ))}
-            </ul>
-            <div className="highlight-callout">
-              <strong>Su misura</strong>
-              <span>Dal singolo pezzo alle piccole serie.</span>
+        </section>
+
+        <section id="settori" className="section">
+          <div className="container split">
+            <div>
+              <SectionTitle
+                kicker="Settori"
+                title="Esperienza su industrie ad alta affidabilita"
+                text="Collaborazioni con aziende che richiedono standard elevati e continuita produttiva."
+              />
+
+              <div className="chips">
+                {industries.map((industry) => (
+                  <span className="chip" key={industry}>
+                    {industry}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="processo" className="section">
-        <SectionTitle
-          kicker="Processo"
-          title="Un flusso chiaro, dalla richiesta alla consegna"
-          text="Ogni fase e monitorata per garantire precisione e rispetto dei tempi."
-        />
-        <div className="section-media wide">
-          <img src={processImage} alt="Flusso produttivo e controllo qualita" />
-        </div>
-        <div className="timeline">
-          <div>
-            <span>01</span>
-            <h4>Analisi disegno</h4>
-            <p>Verifica fattibilita, materiali e tempi di ciclo.</p>
-          </div>
-          <div>
-            <span>02</span>
-            <h4>Programmazione CNC</h4>
-            <p>Ottimizzazione lavorazioni per ridurre costi e scarti.</p>
-          </div>
-          <div>
-            <span>03</span>
-            <h4>Produzione e controllo</h4>
-            <p>Finiture, controlli dimensionali e reportistica.</p>
-          </div>
-          <div>
-            <span>04</span>
-            <h4>Consegna rapida</h4>
-            <p>Imballo tecnico e spedizione tracciata.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="testimonianze" className="section alt">
-        <SectionTitle
-          kicker="Testimonianze"
-          title="Fiducia costruita sul campo"
-          text="Alcune esperienze dai nostri clienti."
-        />
-        <div className="section-media">
-          <img src={testimonialImage} alt="Controllo di qualita e misurazione" />
-        </div>
-        <div className="grid three">
-          {testimonials.map((item) => (
-            <article className="card testimonial" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <span>{item.author}</span>
+            <article className="material-card">
+              <h3>Materiali lavorati</h3>
+              <img src={materialsImage} alt="Materiali lavorati in officina" />
+              <ul className="material-list">
+                {materials.map((material) => (
+                  <li key={material}>{material}</li>
+                ))}
+              </ul>
+              <div className="material-note">
+                <strong>Su misura</strong>
+                <span>Dal singolo pezzo alle piccole serie.</span>
+              </div>
             </article>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <section id="contatti" className="section contact">
-        <div className="split">
-          <div>
+        <section id="processo" className="section section-alt">
+          <div className="container">
             <SectionTitle
-              kicker="Contatti"
-              title="Parliamo del tuo prossimo progetto"
-              text="Scrivici per informazioni rapide o richieste tecniche specifiche."
+              kicker="Processo"
+              title="Un flusso chiaro, dalla richiesta alla consegna"
+              text="Ogni fase e monitorata per garantire precisione e rispetto dei tempi."
+              center
             />
-            <div className="contact-cards">
-              <div className="mini-card">
-                <h4>Telefono</h4>
-                <p>+39 000 000 0000</p>
-              </div>
-              <div className="mini-card">
-                <h4>Email</h4>
-                <p>info@upmeccanica.it</p>
-              </div>
-              <div className="mini-card">
-                <h4>WhatsApp</h4>
-                <p>+39 000 000 0000</p>
-              </div>
-              <div className="mini-card">
-                <h4>Sede</h4>
-                <p>Torino, Italia</p>
-              </div>
+
+            <div className="section-banner process-banner">
+              <img src={processImage} alt="Workflow tecnico dalla progettazione alla produzione" />
+            </div>
+
+            <div className="process-grid">
+              {processSteps.map((step) => (
+                <article className="process-card" key={step.number}>
+                  <span className="process-index">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              ))}
             </div>
           </div>
-          <form
-            className="form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              handleSubmit({
-                endpoint: "/api/contacts",
-                payload: contactForm,
-                setStatus: setContactStatus,
-                reset: () => setContactForm(initialContact)
-              });
-            }}
-          >
-            <h3>Scrivici ora</h3>
-            <label>
-              Nome e cognome
-              <input
-                required
-                value={contactForm.name}
-                onChange={(event) =>
-                  setContactForm({ ...contactForm, name: event.target.value })
-                }
-                placeholder="Mario Rossi"
-              />
-            </label>
-            <label>
-              Email
-              <input
-                type="email"
-                required
-                value={contactForm.email}
-                onChange={(event) =>
-                  setContactForm({ ...contactForm, email: event.target.value })
-                }
-                placeholder="nome@azienda.it"
-              />
-            </label>
-            <label>
-              Telefono
-              <input
-                required
-                value={contactForm.phone}
-                onChange={(event) =>
-                  setContactForm({ ...contactForm, phone: event.target.value })
-                }
-                placeholder="+39 333 000 0000"
-              />
-            </label>
-            <label>
-              Messaggio
-              <textarea
-                required
-                value={contactForm.message}
-                onChange={(event) =>
-                  setContactForm({ ...contactForm, message: event.target.value })
-                }
-                placeholder="Raccontaci cosa ti serve e le tempistiche."
-                rows="4"
-              />
-            </label>
-            <button className="button primary" type="submit" disabled={contactStatus.state === "loading"}>
-              Invia richiesta
-            </button>
-            {contactStatus.message && (
-              <p className={`form-status ${contactStatus.state}`}>{contactStatus.message}</p>
-            )}
-          </form>
-        </div>
-      </section>
+        </section>
 
-      <section id="preventivo" className="section">
-        <SectionTitle
-          kicker="Preventivo"
-          title="Richiesta preventivo rapida"
-          text="Compila i dati essenziali: ti rispondiamo entro 24/48 ore."
-        />
-        <form
-          className="form wide"
-          onSubmit={(event) => {
-            event.preventDefault();
-            handleSubmit({
-              endpoint: "/api/quotes",
-              payload: quoteForm,
-              setStatus: setQuoteStatus,
-              reset: () => setQuoteForm(initialQuote)
-            });
-          }}
-        >
-          <div className="form-grid">
-            <label>
-              Nome e cognome
-              <input
-                required
-                value={quoteForm.name}
-                onChange={(event) => setQuoteForm({ ...quoteForm, name: event.target.value })}
-                placeholder="Mario Rossi"
-              />
-            </label>
-            <label>
-              Azienda
-              <input
-                required
-                value={quoteForm.company}
-                onChange={(event) =>
-                  setQuoteForm({ ...quoteForm, company: event.target.value })
-                }
-                placeholder="Nome azienda"
-              />
-            </label>
-            <label>
-              Email
-              <input
-                type="email"
-                required
-                value={quoteForm.email}
-                onChange={(event) => setQuoteForm({ ...quoteForm, email: event.target.value })}
-                placeholder="nome@azienda.it"
-              />
-            </label>
-            <label>
-              Telefono
-              <input
-                required
-                value={quoteForm.phone}
-                onChange={(event) =>
-                  setQuoteForm({ ...quoteForm, phone: event.target.value })
-                }
-                placeholder="+39 333 000 0000"
-              />
-            </label>
-            <label>
-              Materiale
-              <input
-                required
-                value={quoteForm.material}
-                onChange={(event) =>
-                  setQuoteForm({ ...quoteForm, material: event.target.value })
-                }
-                placeholder="Acciaio inox, alluminio, ottone..."
-              />
-            </label>
-            <label className="span-2">
-              Dettagli lavorazione
-              <textarea
-                required
-                value={quoteForm.details}
-                onChange={(event) =>
-                  setQuoteForm({ ...quoteForm, details: event.target.value })
-                }
-                placeholder="Descrivi il pezzo, quantita, tolleranze e eventuali urgenze."
-                rows="4"
-              />
-            </label>
+        <section id="testimonianze" className="section">
+          <div className="container">
+            <SectionTitle
+              kicker="Testimonianze"
+              title="Fiducia costruita sul campo"
+              text="Alcune esperienze dai nostri clienti."
+            />
+
+            <div className="section-banner testimonial-banner">
+              <img src={testimonialImage} alt="Controllo di qualita con strumento di misura" />
+            </div>
+
+            <div className="cards-grid">
+              {testimonials.map((item) => (
+                <article className="testimonial-card" key={item.title}>
+                  <div className="review-row" aria-hidden="true">
+                    <span className="review-dot" />
+                    <span className="review-dot" />
+                    <span className="review-dot" />
+                    <span className="review-dot" />
+                    <span className="review-dot" />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>"{item.text}"</p>
+                  <span className="testimonial-author">{item.author}</span>
+                </article>
+              ))}
+            </div>
           </div>
-          <button className="button primary" type="submit" disabled={quoteStatus.state === "loading"}>
-            Invia preventivo
-          </button>
-          {quoteStatus.message && (
-            <p className={`form-status ${quoteStatus.state}`}>{quoteStatus.message}</p>
-          )}
-        </form>
-      </section>
+        </section>
+
+        <section id="contatti" className="section section-dark">
+          <div className="container contact-layout">
+            <div className="contact-copy">
+              <SectionTitle
+                kicker="Contatti"
+                title="Parliamo del tuo prossimo progetto"
+                text="Scrivici per informazioni rapide o richieste tecniche specifiche."
+              />
+
+              <div className="contact-grid">
+                <article className="contact-box">
+                  <span>Telefono</span>
+                  <strong>+39 000 000 0000</strong>
+                </article>
+                <article className="contact-box">
+                  <span>Email</span>
+                  <strong>info@upmeccanica.it</strong>
+                </article>
+                <article className="contact-box">
+                  <span>WhatsApp</span>
+                  <strong>+39 000 000 0000</strong>
+                </article>
+                <article className="contact-box">
+                  <span>Sede</span>
+                  <strong>Torino, Italia</strong>
+                </article>
+              </div>
+            </div>
+
+            <form
+              className="form-panel"
+              onSubmit={(event) => {
+                event.preventDefault();
+                handleSubmit({
+                  endpoint: "/api/contacts",
+                  payload: contactForm,
+                  setStatus: setContactStatus,
+                  reset: () => setContactForm(initialContact)
+                });
+              }}
+            >
+              <h3>Scrivici ora</h3>
+
+              <div className="form-grid contact-form-grid">
+                <label>
+                  <span>Nome e cognome</span>
+                  <input
+                    required
+                    value={contactForm.name}
+                    onChange={(event) =>
+                      setContactForm({ ...contactForm, name: event.target.value })
+                    }
+                    placeholder="Mario Rossi"
+                  />
+                </label>
+
+                <label>
+                  <span>Email</span>
+                  <input
+                    type="email"
+                    required
+                    value={contactForm.email}
+                    onChange={(event) =>
+                      setContactForm({ ...contactForm, email: event.target.value })
+                    }
+                    placeholder="nome@azienda.it"
+                  />
+                </label>
+              </div>
+
+              <label>
+                <span>Telefono</span>
+                <input
+                  required
+                  value={contactForm.phone}
+                  onChange={(event) =>
+                    setContactForm({ ...contactForm, phone: event.target.value })
+                  }
+                  placeholder="+39 333 000 0000"
+                />
+              </label>
+
+              <label>
+                <span>Messaggio</span>
+                <textarea
+                  required
+                  value={contactForm.message}
+                  onChange={(event) =>
+                    setContactForm({ ...contactForm, message: event.target.value })
+                  }
+                  placeholder="Raccontaci cosa ti serve e le tempistiche."
+                  rows="4"
+                />
+              </label>
+
+              <button
+                className="button primary full uppercase"
+                type="submit"
+                disabled={contactStatus.state === "loading"}
+              >
+                Invia richiesta
+              </button>
+
+              <StatusMessage status={contactStatus} />
+            </form>
+          </div>
+        </section>
+
+        <section id="preventivo" className="section quote-section">
+          <div className="container quote-shell">
+            <SectionTitle
+              kicker="Preventivo"
+              title="Richiesta preventivo rapida"
+              text="Compila i dati essenziali: ti rispondiamo entro 24/48 ore."
+              center
+            />
+
+            <form
+              className="form-panel glass"
+              onSubmit={(event) => {
+                event.preventDefault();
+                handleSubmit({
+                  endpoint: "/api/quotes",
+                  payload: quoteForm,
+                  setStatus: setQuoteStatus,
+                  reset: () => setQuoteForm(initialQuote)
+                });
+              }}
+            >
+              <div className="form-grid">
+                <label>
+                  <span>Nome e cognome</span>
+                  <input
+                    required
+                    value={quoteForm.name}
+                    onChange={(event) => setQuoteForm({ ...quoteForm, name: event.target.value })}
+                    placeholder="Mario Rossi"
+                  />
+                </label>
+
+                <label>
+                  <span>Azienda</span>
+                  <input
+                    required
+                    value={quoteForm.company}
+                    onChange={(event) =>
+                      setQuoteForm({ ...quoteForm, company: event.target.value })
+                    }
+                    placeholder="Nome azienda"
+                  />
+                </label>
+
+                <label>
+                  <span>Email</span>
+                  <input
+                    type="email"
+                    required
+                    value={quoteForm.email}
+                    onChange={(event) => setQuoteForm({ ...quoteForm, email: event.target.value })}
+                    placeholder="nome@azienda.it"
+                  />
+                </label>
+
+                <label>
+                  <span>Telefono</span>
+                  <input
+                    required
+                    value={quoteForm.phone}
+                    onChange={(event) => setQuoteForm({ ...quoteForm, phone: event.target.value })}
+                    placeholder="+39 333 000 0000"
+                  />
+                </label>
+              </div>
+
+              <label>
+                <span>Materiale</span>
+                <input
+                  required
+                  value={quoteForm.material}
+                  onChange={(event) =>
+                    setQuoteForm({ ...quoteForm, material: event.target.value })
+                  }
+                  placeholder="Acciaio inox, alluminio, ottone..."
+                />
+              </label>
+
+              <label>
+                <span>Dettagli lavorazione</span>
+                <textarea
+                  required
+                  value={quoteForm.details}
+                  onChange={(event) =>
+                    setQuoteForm({ ...quoteForm, details: event.target.value })
+                  }
+                  placeholder="Descrivi il pezzo, quantita, tolleranze e eventuali urgenze."
+                  rows="5"
+                />
+              </label>
+
+              <button
+                className="button accent full uppercase"
+                type="submit"
+                disabled={quoteStatus.state === "loading"}
+              >
+                Invia preventivo
+              </button>
+
+              <StatusMessage status={quoteStatus} />
+            </form>
+          </div>
+        </section>
+      </main>
 
       <footer className="footer">
-        <div>
-          <strong>UP Meccanica</strong>
-          <p>Costruzione di pezzi meccanici - tornitura e fresatura.</p>
+        <div className="footer-grid container">
+          <div>
+            <div className="footer-brand">
+              <img src={logo} alt="UP Meccanica" />
+              <div>
+                <strong>UP Meccanica</strong>
+                <span>F.lli Nicolosi</span>
+              </div>
+            </div>
+            <p>
+              Costruzione di pezzi meccanici, tornitura e fresatura di precisione per
+              aziende che cercano affidabilita, tempi certi e supporto tecnico.
+            </p>
+          </div>
+
+          <div>
+            <h4>Servizio clienti</h4>
+            <a href="mailto:info@upmeccanica.it">info@upmeccanica.it</a>
+            <a href="#contatti">Supporto tecnico</a>
+            <a href="#preventivo">Richiesta preventivo</a>
+          </div>
+
+          <div>
+            <h4>Telefono</h4>
+            <a href="tel:+390000000000">+39 000 000 0000</a>
+            <a href="#contatti">WhatsApp Business</a>
+            <a href="#settori">Settori serviti</a>
+          </div>
+
+          <div>
+            <h4>Informazioni</h4>
+            <a href="#servizi">Servizi</a>
+            <a href="#processo">Processo produttivo</a>
+            <a href="#testimonianze">Testimonianze</a>
+          </div>
         </div>
-        <div>
-          <span>Servizio clienti</span>
-          <p>info@upmeccanica.it</p>
-        </div>
-        <div>
-          <span>Telefono</span>
-          <p>+39 000 000 0000</p>
+
+        <div className="footer-bottom container">
+          <p>© 2026 UP Meccanica F.lli Nicolosi. Tutti i diritti riservati.</p>
         </div>
       </footer>
+
       <a className="back-to-top" href="#top" aria-label="Torna all'inizio">
-        ↑
+        UP
       </a>
     </div>
   );
