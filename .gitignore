@@ -1,0 +1,10 @@
+.tools/
+backend/target/
+backend/*.log
+backend/*.pid
+frontend/node_modules/
+frontend/dist/
+frontend/*.log
+frontend/*.pid
+stitch-export/
+*.tmp
